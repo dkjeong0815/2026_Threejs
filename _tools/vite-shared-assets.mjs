@@ -1,9 +1,9 @@
-// 저장소 공용 에셋 폴더(../assets)를 데모에서 쓰기 위한 Vite 플러그인
+// 저장소 공용 에셋 폴더(../_assets)를 데모에서 쓰기 위한 Vite 플러그인
 //
 // 원본 폴더 구조를 그대로 URL과 배포 폴더에 씁니다.
-//   assets/splat/butterfly.spz  →  /assets/splat/butterfly.spz  →  dist/assets/splat/butterfly.spz
+//   _assets/splat/butterfly.spz  →  /assets/splat/butterfly.spz  →  dist/assets/splat/butterfly.spz
 //
-// - 개발(npm run dev): assets 폴더 전체를 /assets/ 경로로 제공합니다.
+// - 개발(npm run dev): _assets 폴더 전체를 /assets/ 경로로 제공합니다.
 // - 빌드(npm run build): 그 데모가 실제로 쓰는 에셋만 dist/assets/<종류>/에 복사합니다.
 //   · 데모 소스(src, index.html, css 등)에서 'assets/3d/car.glb' 같은 경로를 찾아 자동으로 포함
 //   · 코드에서 경로를 조합하는 경우 include 옵션에 assets 기준 경로를 적습니다(파일 또는 폴더)
@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const ASSETS_DIR = fileURLToPath(new URL('../assets', import.meta.url));
+export const ASSETS_DIR = fileURLToPath(new URL('../_assets', import.meta.url));
 export const ASSET_TYPES = ['3d', 'splat', 'image', 'texture', 'hdri', 'video', 'audio', 'font'];
 const URL_PREFIX = 'assets';
 
@@ -50,7 +50,7 @@ function findReferences(root) {
   return refs;
 }
 
-// 개발 서버: /assets/<종류>/... 요청을 공용 assets 폴더의 파일로 응답 (Range 지원: 비디오 탐색용)
+// 개발 서버: /assets/<종류>/... 요청을 공용 _assets 폴더의 파일로 응답 (Range 지원: 비디오 탐색용)
 function serveAssets(req, res, next) {
   const url = decodeURIComponent((req.url ?? '').split('?')[0]);
   const rel = url.replace(/^\/+/, '');
@@ -130,7 +130,7 @@ export function sharedAssets({ include = [] } = {}) {
       const mb = (bytes / 1024 / 1024).toFixed(2);
       console.log(`[shared-assets] ${count}개 에셋 복사 → dist/${URL_PREFIX}/ (${mb} MB)`);
       for (const rel of missing) {
-        console.warn(`[shared-assets] ⚠ assets/${rel} 없음 — 코드에서 참조하지만 복사하지 못했습니다`);
+        console.warn(`[shared-assets] ⚠ _assets/${rel} 없음 — 코드에서 참조하지만 복사하지 못했습니다`);
       }
     },
   };

@@ -1,5 +1,5 @@
 // 문장을 캔버스 2D에 그린 뒤, 채워진 픽셀을 무작위로 골라 입자의 "제자리"를 만듭니다.
-// (text-particles/src/textSampler.js 를 바탕으로 다듬은 버전)
+// (001_text-particles/src/textSampler.js 를 바탕으로 다듬은 버전)
 
 export const FONT_FAMILY = 'Dust Serif';
 const FONT_URL = `${import.meta.env.BASE_URL}assets/font/NotoSerifKR-SemiBold.woff2`;

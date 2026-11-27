@@ -6,7 +6,7 @@ three.js **r187 (WebGPURenderer + TSL)**과 **Spark 2.4 (3D Gaussian Splatting)*
 ## 실행
 
 ```bash
-cd webgpu-3dgs-demo
+cd 002_webgpu-3dgs-demo
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # dist/ 에 정적 빌드

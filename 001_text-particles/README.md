@@ -5,7 +5,7 @@ Google 폰트로 그린 "대한민국"을 10,000개의 파티클로 바꿔서 �
 폭발과 복귀 모두 S 커브(easeInOutCubic)로 움직입니다.
 
 ```bash
-cd text-particles
+cd 001_text-particles
 npm install
 npm run dev
 ```
