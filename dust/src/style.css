@@ -1,0 +1,55 @@
+:root {
+  --text: #e9e9ec;
+  --muted: #7c7c84;
+  --line: rgba(255, 255, 255, 0.1);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #060607;
+  color: var(--text);
+  font: 12px/1.5 system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  letter-spacing: 0.02em;
+}
+#canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+#panel {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: min(260px, calc(100vw - 40px));
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(10, 10, 12, 0.55);
+  backdrop-filter: blur(10px);
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+#panel:hover, #panel:focus-within { opacity: 1; }
+body.hide-ui #panel { opacity: 0; pointer-events: none; }
+
+.status { margin: 0 0 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hint { margin: 8px 0 0; color: var(--muted); }
+form, .row { display: flex; gap: 6px; }
+form { margin-bottom: 6px; }
+input { flex: 1; min-width: 0; }
+
+input, select, button {
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+select { flex: 1; }
+select option { color: #000; }
+button { cursor: pointer; }
+button:hover, select:hover { background: rgba(255, 255, 255, 0.1); }
+input:focus, select:focus, button:focus-visible { outline: 1px solid rgba(255, 255, 255, 0.35); }
+
+.ok { color: #c9c9cf; }
+.warn { color: #d7b56d; }

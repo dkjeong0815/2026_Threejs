@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breath — 숨 쉬는 구체</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps · <span id="phase">-</span></p>
+      <label class="row">
+        <span class="label">질감</span>
+        <select id="look">
+          <option value="porcelain" selected>도자기</option>
+          <option value="glass">유리</option>
+          <option value="chrome">크롬</option>
+          <option value="velvet">벨벳</option>
+        </select>
+      </label>
+      <label class="row">
+        <span class="label">숨 주기</span>
+        <input id="period" type="range" min="4" max="10" step="0.5" value="6" />
+        <span id="period-value" class="value">6초</span>
+      </label>
+      <label class="row">
+        <span class="label">일렁임</span>
+        <input id="ripple" type="range" min="0" max="2" step="0.05" value="1" />
+      </label>
+      <div class="row">
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">마우스를 가까이 · 클릭: 깊은 숨 · 1~4: 질감 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

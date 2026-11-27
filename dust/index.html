@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dust — 이 또한 지나가리!</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status">
+        <span id="backend">…</span> · <span id="count">-</span> · <span id="fps">-</span> fps
+      </p>
+      <form id="text-form">
+        <input id="text" type="text" maxlength="24" autocomplete="off" spellcheck="false" />
+        <button type="submit">적용</button>
+      </form>
+      <div class="row">
+        <select id="particles" aria-label="입자 수">
+          <option value="40000">40,000</option>
+          <option value="80000" selected>80,000</option>
+          <option value="150000">150,000</option>
+        </select>
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">H 키로 숨기기 · 마우스로 흩날리기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
