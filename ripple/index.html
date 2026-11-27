@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ripple — 달빛 수면의 파문</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <div id="notice" hidden>
+      이 작품은 WebGPU가 필요합니다.<br />
+      최신 Chrome 또는 Edge에서 열어 주세요.
+    </div>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">잔잔함</span>
+        <input id="damp" type="range" min="0.985" max="0.999" step="0.0005" value="0.994" />
+      </label>
+      <label class="row">
+        <span class="label">방울</span>
+        <input id="size" type="range" min="0.5" max="2.5" step="0.05" value="1" />
+      </label>
+      <label class="row check">
+        <input id="auto" type="checkbox" checked />
+        <span>가만두면 저절로 떨어짐</span>
+      </label>
+      <div class="row">
+        <button id="mic" type="button">🎤 마이크 켜기</button>
+      </div>
+      <div class="meter"><span id="micMeter"></span></div>
+      <div class="row">
+        <button id="calm" type="button">잔잔하게</button>
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">클릭: 물방울 · 끌기: 물결 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
