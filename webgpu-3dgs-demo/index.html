@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebGPU × 3DGS Glowing Border</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <!-- 아래: Spark(WebGL2) 3DGS 레이어 / 위: WebGPURenderer(TSL) 효과 레이어 -->
+      <canvas id="splat-canvas"></canvas>
+      <canvas id="fx-canvas"></canvas>
+    </div>
+
+    <aside id="panel">
+      <h1>WebGPU × 3DGS</h1>
+      <dl>
+        <dt>three.js</dt><dd id="rev">-</dd>
+        <dt>FX backend</dt><dd id="backend">초기화 중…</dd>
+        <dt>Splat</dt><dd id="splat-status">로딩 중…</dd>
+        <dt>FPS</dt><dd id="fps">-</dd>
+      </dl>
+
+      <label class="file">
+        <input id="file" type="file" accept=".ply,.spz,.splat,.ksplat,.sog,.zip" />
+        스플랫 파일 열기 (.ply / .spz / .splat / .ksplat / .sog)
+      </label>
+      <p class="hint">또는 화면에 파일을 끌어다 놓으세요.</p>
+
+      <label><input id="flip" type="checkbox" checked /> 상하 반전 (대부분의 3DGS 파일)</label>
+      <label><input id="spin" type="checkbox" checked /> 자동 회전</label>
+      <label><input id="frame" type="checkbox" checked /> Glowing 테두리 (TSL)</label>
+      <label><input id="snow" type="checkbox" checked /> GPU 컴퓨트 파티클 (TSL)</label>
+    </aside>
+
+    <div id="drop">여기에 놓으면 로드합니다</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
