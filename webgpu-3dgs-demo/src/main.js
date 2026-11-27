@@ -3,7 +3,18 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createSplatLayer } from './splatLayer.js';
 import { createFxLayer } from './fxLayer.js';
 
-const DEFAULT_SPLAT = 'https://sparkjs.dev/assets/splats/butterfly.spz';
+// 공용 에셋 폴더(assets/splat/butterfly.spz)에 파일이 있으면 그것을, 없으면 온라인 원본을 씁니다.
+const LOCAL_SPLAT = `${import.meta.env.BASE_URL}assets/splat/butterfly.spz`;
+const REMOTE_SPLAT = 'https://sparkjs.dev/assets/splats/butterfly.spz';
+
+async function resolveDefaultSplat() {
+  try {
+    const res = await fetch(LOCAL_SPLAT, { method: 'HEAD' });
+    // 정적 호스팅에 따라 없는 파일에 index.html(200)을 돌려주기도 하므로 HTML이면 '없음'으로 봅니다.
+    if (res.ok && !res.headers.get('content-type')?.includes('text/html')) return LOCAL_SPLAT;
+  } catch {}
+  return REMOTE_SPLAT;
+}
 
 const $ = (id) => document.getElementById(id);
 const setStatus = (id, text, cls = '') => {
@@ -65,7 +76,7 @@ async function loadFile(file) {
   loadSplat({ fileBytes, fileName: file.name }, file.name);
 }
 
-loadSplat({ url: DEFAULT_SPLAT }, 'butterfly.spz');
+loadSplat({ url: await resolveDefaultSplat() }, 'butterfly.spz');
 
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
 

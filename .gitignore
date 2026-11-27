@@ -1,2 +1,5 @@
 node_modules
 dist
+
+# 공용 에셋 폴더는 로컬 전용 (GitHub에 올리지 않음)
+assets/
