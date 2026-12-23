@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seasons — 나무 한 그루의 사계절</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">계절</span>
+        <input id="season" type="range" min="0" max="4" step="0.01" value="0" />
+      </label>
+      <label class="row">
+        <span class="label">바람</span>
+        <input id="wind" type="range" min="0" max="2" step="0.05" value="0.7" />
+      </label>
+      <div class="row">
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">스크롤: 계절 넘기기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

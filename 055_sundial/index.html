@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sundial — 그림자로 읽는 시각</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <p id="clock" class="clock">--:--</p>
+      <label class="row">
+        <span class="label">시각</span>
+        <input id="hour" type="range" min="0" max="24" step="0.01" value="12" />
+      </label>
+      <div class="row">
+        <button id="now" type="button">지금으로</button>
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">스크롤: 하루 돌려 보기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

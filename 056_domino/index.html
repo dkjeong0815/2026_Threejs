@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domino — 차례로 쓰러지는 길</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">간격</span>
+        <input id="gap" type="range" min="0.6" max="1.6" step="0.05" value="1" />
+      </label>
+      <div class="row">
+        <button id="reset" type="button">나선으로</button>
+        <button id="stand" type="button">다시 세우기</button>
+      </div>
+      <div class="row">
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">클릭: 넘기기 · 끌기: 길 그리기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

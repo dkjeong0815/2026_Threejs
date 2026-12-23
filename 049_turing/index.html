@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turing — 스스로 그려지는 무늬</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <div id="notice" hidden>
+      이 작품은 WebGPU가 필요합니다.<br />
+      최신 Chrome 또는 Edge에서 열어 주세요.
+    </div>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">무늬</span>
+        <select id="kind">
+          <option value="0">산호</option>
+          <option value="1">얼룩말</option>
+          <option value="2">점박이</option>
+          <option value="3">벌레길</option>
+        </select>
+      </label>
+      <label class="row">
+        <span class="label">속도</span>
+        <input id="speed" type="range" min="0" max="2" step="0.05" value="1" />
+      </label>
+      <div class="row">
+        <button id="reset" type="button">처음부터</button>
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">끌기: 무늬 심기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
