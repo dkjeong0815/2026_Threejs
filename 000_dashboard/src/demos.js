@@ -2,7 +2,7 @@
 //   npm run demos -- <폴더>  →  npm run thumbs -- <폴더>
 // 를 실행하면 나타납니다.
 //   tags: 필터 / webgpu: WebGPU 전용 / shot: 썸네일을 찍기 전에 실행할 장면 설정
-export const TAGS = ['입자', '유체·물', '빛', '물리'];
+export const TAGS = ['입자', '유체·물', '빛', '물리', '패턴'];
 
 export const demos = [
   { folder: '001_text-particles', name: 'Text Particles', desc: '입자 1만 개로 쓴 ‘대한민국’이 터졌다가 다시 모입니다.', how: '글꼴 바꾸기', tags: ['입자'],
@@ -68,6 +68,22 @@ export const demos = [
     shot: { run: '__run(16)' } },
   { folder: '035_origami', name: 'Origami', desc: '흰 종이 한 장이 접혀 학이 되어 날아갑니다.', how: '스크롤: 접고 펴기', tags: ['물리'],
     shot: { run: '__fold(1)' } },
-  { folder: '036_moire', name: 'Moiré', desc: '가는 선 두 겹이 겹치며 큰 무늬가 떠오릅니다.', how: '마우스: 한 겹 돌리기 · 클릭: 다음 무늬', tags: ['빛'],
+  { folder: '036_moire', name: 'Moiré', desc: '가는 선 두 겹이 겹치며 큰 무늬가 떠오릅니다.', how: '마우스: 한 겹 돌리기 · 클릭: 다음 무늬', tags: ['빛', '패턴'],
     shot: { run: '__run(6)' } },
+  { folder: '037_halftone', name: 'Halftone', desc: '점이 커지며 화면을 검게 채웠다 다시 비웁니다.', how: '마우스: 점 키우기 · 클릭: 원 ↔ 사각형', tags: ['패턴'],
+    shot: { run: '__run(3)' } },
+  { folder: '038_blot', name: 'Blot', desc: '점으로 된 얼룩이 구름처럼 번졌다 마릅니다.', how: '마우스: 얼룩 만들기', tags: ['패턴'],
+    shot: { run: '__run(4)' } },
+  { folder: '039_shard', name: 'Shard', desc: '다각형 조각마다 겹선이 안쪽으로 흘러듭니다.', how: '마우스: 조각 밀어내기 · 클릭: 새 조각', tags: ['패턴'],
+    shot: { run: '__run(4)' } },
+  { folder: '040_overlap', name: 'Overlap', desc: '떠다니는 큰 원들이 겹친 곳마다 흑백이 뒤집힙니다.', how: '클릭: 원 퍼뜨리기 · 마우스: 밀어내기', tags: ['패턴'],
+    shot: { run: '__run(4)' } },
+  { folder: '041_tunnel', name: 'Tunnel', desc: '겹친 사각형 속으로 끝없이 들어갑니다.', how: '마우스: 방향 · 스크롤: 속도', tags: ['패턴'],
+    shot: { run: '__run(4)' } },
+  { folder: '042_tile', name: 'Tile', desc: '칸마다 겹사각형이 물결처럼 차례로 움직입니다.', how: '마우스: 칸 돌리기 · 클릭: 파동', tags: ['패턴'],
+    shot: { run: '__run(4)' } },
+  { folder: '043_kaleido', name: 'Kaleido', desc: '대칭 꽃과 동심원이 피었다 다른 무늬로 바뀝니다.', how: '마우스: 무늬 바꾸기 · 클릭: 다음 무늬', tags: ['패턴'],
+    shot: { run: '__kind(1); __run(5)' } },
+  { folder: '044_stripe', name: 'Stripe', desc: '사선 줄무늬가 굵기를 바꾸며 흐릅니다.', how: '마우스: 줄 휘기 · 스크롤: 각도', tags: ['패턴'],
+    shot: { run: '__run(4)' } },
 ];

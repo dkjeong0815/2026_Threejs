@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blot — 점으로 번지는 얼룩</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">얼룩</span>
+        <input id="amount" type="range" min="0" max="1" step="0.02" value="0.45" />
+      </label>
+      <label class="row">
+        <span class="label">속도</span>
+        <input id="speed" type="range" min="0" max="3" step="0.05" value="1" />
+      </label>
+      <label class="row">
+        <span class="label">색</span>
+        <select id="tint">
+          <option value="mono">흑백</option>
+          <option value="navy">남색</option>
+          <option value="red">주홍</option>
+          <option value="green">청록</option>
+        </select>
+      </label>
+      <div class="row">
+        <button id="invert" type="button">흑백 반전</button>
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">마우스: 얼룩 만들기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
