@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>2026 Three.js — 대시보드</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="list">
+      <header>
+        <h1>2026 Three.js</h1>
+        <nav id="filters" aria-label="분류"></nav>
+      </header>
+      <ul id="grid"></ul>
+    </main>
+
+    <section id="viewer" aria-label="데모 실행" hidden>
+      <div id="stage"></div>
+      <div id="bar">
+        <button id="close" type="button" title="목록으로 (Esc)">목록</button>
+        <button id="prev" type="button" aria-label="이전 데모" title="이전 (←)">←</button>
+        <span id="current" aria-live="polite"></span>
+        <button id="next" type="button" aria-label="다음 데모" title="다음 (→)">→</button>
+        <a id="external" target="_blank" rel="noopener">새 탭</a>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

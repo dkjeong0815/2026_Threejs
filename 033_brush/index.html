@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brush — 붓으로 긋는 한 획</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <div id="notice" hidden>
+      이 작품은 WebGPU가 필요합니다.<br />
+      최신 Chrome 또는 Edge에서 열어 주세요.
+    </div>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">붓 굵기</span>
+        <input id="width" type="range" min="0.4" max="2" step="0.05" value="1" />
+      </label>
+      <label class="row">
+        <span class="label">먹 농도</span>
+        <input id="ink" type="range" min="0.3" max="1.5" step="0.05" value="1" />
+      </label>
+      <div class="row">
+        <button id="clear" type="button">새 종이</button>
+      </div>
+      <div class="row">
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">끌기: 쓰기 · 빠를수록 갈라짐 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

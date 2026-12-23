@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caustics — 물이 그리는 빛 그물</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">물결</span>
+        <input id="wave" type="range" min="0.2" max="2" step="0.05" value="1" />
+      </label>
+      <label class="row">
+        <span class="label">깊이</span>
+        <input id="depth" type="range" min="0.3" max="2" step="0.05" value="1" />
+      </label>
+      <div class="row">
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">마우스: 물결 만들기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

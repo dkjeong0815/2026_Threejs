@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloom — 엑스레이로 본 꽃</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">개화</span>
+        <input id="open" type="range" min="0" max="1" step="0.01" value="0.7" />
+      </label>
+      <label class="row">
+        <span class="label">꽃잎 수</span>
+        <input id="petals" type="range" min="16" max="64" step="1" value="46" />
+      </label>
+      <div class="row">
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">스크롤: 피우기 · 클릭: 꽃잎 떨구기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

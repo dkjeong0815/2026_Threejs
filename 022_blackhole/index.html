@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blackhole — 빛이 휘는 검은 원</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">원반</span>
+        <input id="disk" type="range" min="0.2" max="2" step="0.05" value="1" />
+      </label>
+      <label class="row">
+        <span class="label">품질</span>
+        <input id="quality" type="range" min="0.4" max="1" step="0.05" value="0.75" />
+      </label>
+      <div class="row">
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">끌기: 보는 각도 · 스크롤: 거리 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
