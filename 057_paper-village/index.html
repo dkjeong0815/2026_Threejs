@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paper Village — 불이 켜지는 종이 마을</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">시간</span>
+        <input id="time" type="range" min="0" max="1" step="0.001" value="0" />
+      </label>
+      <label class="row">
+        <span class="label">눈</span>
+        <input id="snow" type="range" min="0" max="1" step="0.02" value="0.5" />
+      </label>
+      <div class="row">
+        <button id="lights" type="button">불 모두 끄기</button>
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">스크롤: 낮 → 밤 · 클릭: 집마다 불 켜고 끄기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

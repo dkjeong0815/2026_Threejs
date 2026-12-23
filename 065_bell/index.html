@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bell — 서른세 번의 종</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <p id="caption" aria-live="polite"></p>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">간격(초)</span>
+        <input id="gap" type="range" min="4" max="14" step="0.5" value="8" />
+      </label>
+      <div class="row">
+        <button id="sound" type="button">소리 켜기</button>
+        <button id="again" type="button">처음부터</button>
+      </div>
+      <div class="row">
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">클릭: 종 치기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

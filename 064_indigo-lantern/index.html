@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indigo Lantern — 남색 하나로 그린 밤</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <div class="row">
+        <input id="wish" type="text" maxlength="12" placeholder="소원을 쓰고 Enter" aria-label="소원" autocomplete="off" />
+      </div>
+      <label class="row">
+        <span class="label">풍등</span>
+        <input id="count" type="range" min="10" max="200" step="5" value="110" />
+      </label>
+      <div class="row">
+        <button id="many" type="button">한꺼번에</button>
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">클릭: 띄우기 · 마우스: 바람 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

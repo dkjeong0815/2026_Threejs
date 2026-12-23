@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ink Plum — 졸던 새 곁에 매화가 피다</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <p id="caption">매화 피고, 새해가 옵니다</p>
+    <p id="credit">양기훈, 매화나무 위의 졸고 있는 새, 1900년대 초 · 클리블랜드 미술관</p>
+
+    <aside id="panel">
+      <p class="status"><span id="backend">…</span> · <span id="fps">-</span> fps</p>
+      <label class="row">
+        <span class="label">피우기</span>
+        <input id="time" type="range" min="0" max="1" step="0.001" value="0" />
+      </label>
+      <label class="row">
+        <span class="label">바람</span>
+        <input id="wind" type="range" min="0" max="2" step="0.05" value="0.8" />
+      </label>
+      <div class="row">
+        <button id="tint" type="button">꽃빛: 홍매</button>
+        <button id="pause" type="button">일시정지</button>
+      </div>
+      <p class="hint">스크롤: 그림 피우기 · 마우스: 바람<br />클릭: 꽃잎 날리기 · H: 숨기기</p>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
