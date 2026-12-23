@@ -1,0 +1,13 @@
+{
+  "name": "2026-threejs",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "[0-9][0-9][0-9]_*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w 000_dashboard",
+    "demos": "npm run demos -w 000_dashboard --",
+    "thumbs": "npm run thumbs -w 000_dashboard --"
+  }
+}

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { demos } from '../src/demos.js';
 import { REPO } from './demo-builds.mjs';
 
+const VITE = path.join(REPO, 'node_modules', 'vite', 'bin', 'vite.js'); // 저장소 맨 위에 한 번만 설치한 Vite
 const only = process.argv.slice(2);
 const queue = demos.map((d) => d.folder).filter((f) => !only.length || only.includes(f));
 
@@ -13,7 +14,7 @@ function build(folder) {
   const cwd = path.join(REPO, folder);
   return new Promise((resolve) => {
     let log = '';
-    const p = spawn(process.execPath, [path.join('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--base', './'], { cwd });
+    const p = spawn(process.execPath, [VITE, 'build', '--base', './'], { cwd });
     p.stdout.on('data', (d) => (log += d));
     p.stderr.on('data', (d) => (log += d));
     p.on('error', (e) => resolve({ code: 1, log: String(e) }));

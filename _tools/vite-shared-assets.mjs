@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const REPO_DIR = fileURLToPath(new URL('..', import.meta.url));
 export const ASSETS_DIR = fileURLToPath(new URL('../_assets', import.meta.url));
 export const ASSET_TYPES = ['3d', 'splat', 'image', 'texture', 'hdri', 'video', 'audio', 'font'];
 const URL_PREFIX = 'assets';
@@ -90,9 +91,11 @@ export function sharedAssets({ include = [] } = {}) {
   let root;
   return {
     name: 'shared-assets',
-    config() {
+    config(config) {
       // 전체 복사(publicDir)는 쓰지 않고, 개발은 미들웨어로 / 빌드는 골라서 복사합니다.
-      return { publicDir: false };
+      // Vite 캐시도 맨 위 node_modules 안에 데모별로 모아, 데모 폴더에 node_modules가 생기지 않게 합니다.
+      const name = path.basename(path.resolve(config.root ?? process.cwd()));
+      return { publicDir: false, cacheDir: path.join(REPO_DIR, 'node_modules', '.vite', name) };
     },
     configResolved(config) {
       root = config.root;

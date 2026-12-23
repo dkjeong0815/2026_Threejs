@@ -79,25 +79,31 @@ three.js r187(WebGPU + TSL)로 만든 데모 모음입니다.
 
 ## 실행
 
+설치는 **저장소 맨 위에서 한 번만** 합니다. npm workspaces로 대시보드와 모든 데모가 맨 위 `node_modules` 하나를 함께 씁니다.
+
+```bash
+npm install
+```
+
+데모 하나만 실행할 때:
+
 ```bash
 cd 001_text-particles   # 또는 다른 데모 폴더
-npm install
 npm run dev            # http://localhost:5173
 ```
 
 ### 대시보드
 
+맨 위 폴더에서 실행합니다.
+
 ```bash
-cd 000_dashboard
-npm install
 npm run demos          # 데모 전체를 대시보드용으로 빌드 (처음 한 번, 데모를 고친 뒤)
 npm run dev            # http://localhost:5170
 ```
 
-각 데모 폴더에서도 `npm install`을 한 번씩 해 두어야 `npm run demos`가 동작합니다.
 데모 폴더에서 `npm run build`를 하면 경로가 달라져 대시보드에 "대시보드용 빌드 필요"가 뜹니다. `npm run demos -- 003_dust`처럼 다시 빌드하면 됩니다.
 
-새 데모를 추가할 때는 [`000_dashboard/src/demos.js`](000_dashboard/src/demos.js)에 한 항목을 넣고
+새 데모를 추가할 때는 `057_이름`처럼 세 자리 번호로 폴더를 만들고 맨 위에서 `npm install`을 한 번 한 뒤, [`000_dashboard/src/demos.js`](000_dashboard/src/demos.js)에 한 항목을 넣고
 `npm run demos -- <폴더>`, `npm run thumbs -- <폴더>`(설치된 Chrome/Edge로 썸네일 촬영)를 실행합니다.
 
 WebGPU를 지원하는 브라우저(Chrome / Edge 113+ 등)를 권장합니다. 지원하지 않으면 WebGL2로 자동 전환됩니다(`WebGPU 전용` 표시가 있는 데모는 제외).
